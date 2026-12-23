@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "lib": "Erdos1076FourLean",
+  "defs_module": "Erdos1076FourLean.Defs",
+  "defs_upstream_files": [
+    "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean",
+    "FormalConjectures/ErdosProblems/1076.lean"
+  ],
+  "statement": {
+    "name": "erdos_1076.variants.four",
+    "file": "FormalConjectures/ErdosProblems/1076.lean"
+  },
+  "upstream_module": "FormalConjectures.ErdosProblems.«1076»",
+  "drop_imports": [],
+  "modules": [
+    "Basic"
+  ],
+  "append": [
+    "example : type_of% @Erdos1076.erdos_1076.variants.four := @Erdos1076Four.erdos_1076_four",
+    "#print axioms Erdos1076Four.erdos_1076_four"
+  ],
+  "axioms_of": [
+    "Erdos1076Four.erdos_1076_four"
+  ]
+}
