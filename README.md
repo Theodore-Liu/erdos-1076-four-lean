@@ -32,13 +32,29 @@ The proof uses no `native_decide` and only the axioms `propext`, `Classical.choi
 
 ## Earlier Lean work
 
-We found no earlier Lean proof of `erdos_1076.variants.four`. At the pinned commit
-formal-conjectures states it with `sorry`. We checked the Palomar registry, formal-conjectures
-pull requests and issues, and a GitHub code search (2026-12-23) for `erdos_1076` and
-`Erdos1076`: [plby/lean-proofs](https://github.com/plby/lean-proofs) proves the main statement
-`erdos_1076` (the negative answer for `k ≥ 5`), not this variant, and the other hits are statements
-with `sorry` or axioms. GitHub code search does not index every repository, so this is what we
-checked, not a proof of priority.
+The case `k = 4` already had a Lean proof, with its own definitions:
+[CollinYuanjieRen/awards](https://github.com/CollinYuanjieRen/awards), branch
+`formalize/jsp-000895`, commit
+[`983a20fc`](https://github.com/CollinYuanjieRen/awards/tree/983a20fcb5f44fa72c3c279e065546a14640784f/submissions/jsp-000895-cyr)
+(2026-09-16), proves `Erdos1076Sparse.exLe_isEquivalent : exLe k n ~ n²/6` for every `k ≥ 4`
+(`JSP895/Assembly.lean`). For `k = 4` its condition is that no 2 triples span 4 or fewer vertices,
+which is the `F₄`-free condition here. It is not stated as the formal-conjectures declaration
+`erdos_1076.variants.four`, which formal-conjectures states with `sorry` at the pinned commit.
+
+Other Lean work on the same problem:
+
+- [plby/lean-proofs](https://github.com/plby/lean-proofs) proves a negative answer to the main
+  question (a counterexample at `k = 5`) with its own definitions; it is not the
+  formal-conjectures declaration `erdos_1076`, and not this variant.
+- [GurdjieffTrader/lean-aportes](https://github.com/GurdjieffTrader/lean-aportes)
+  [`LeanAportes/ThreeTriples`](https://github.com/GurdjieffTrader/lean-aportes/tree/05afba884dfcaa0816ced96a9a405ba0b996d0ad/LeanAportes/ThreeTriples)
+  (2026-12-23) proves `erdos_1076.variants.five`, a different variant (Palomar
+  `PALOMAR-2026-12-24-000045`).
+
+We checked the Palomar registry, formal-conjectures pull requests and issues, and GitHub code
+search (2026-12-23 and 2026-12-24) for `erdos_1076` and `Erdos1076`; the other hits are
+statements with `sorry` or axioms. GitHub code search does not index every repository, so this
+is what we checked.
 
 ## Layout
 
@@ -87,8 +103,8 @@ See `VERIFICATION.md` (axioms: `propext`, `Classical.choice`, `Quot.sound` only)
 
 All Lean code in this repository was written by Claude Opus 5.5 agents in Claude Code. A
 deterministic gate (compile, forbidden-token scan, `#print axioms`, statement match against
-formal-conjectures) accepted each file; no model judged its own output. Agreement between the
-formal and informal statements was checked mechanically; the author reviewed the proof repository
+formal-conjectures) accepted each file; no model judged its own output. Agreement of the
+statement with formal-conjectures was checked mechanically; the author reviewed the proof repository
 and the verification results but did not audit the statements line by line by hand. Jingze Liu is
 responsible for this repository. Details are in `formalization.yaml`.
 

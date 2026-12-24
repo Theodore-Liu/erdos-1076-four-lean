@@ -58,20 +58,35 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/CollinYuanjieRen/awards/tree/983a20fcb5f44fa72c3c279e065546a14640784f/submissions/jsp-000895-cyr"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof (branch formalize/jsp-000895, commit 983a20fc, 2026-09-16) of
+      exLe k n ~ n²/6 for every k ≥ 4 (Erdos1076Sparse.exLe_isEquivalent, JSP895/Assembly.lean),
+      with its own definitions. For k = 4 its condition (no 2 triples span 4 or fewer vertices)
+      is the F₄-free condition proved here. Not stated as the formal-conjectures declaration
+      erdos_1076.variants.four.
   - id: "https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos1076.lean"
     relationship: "independent"
     note: >-
-      Lean proof of the main statement erdos_1076 (the negative answer for k ≥ 5), not the
-      variant proved here. No code is shared.
+      Lean proof of a negative answer to the main question (a counterexample at k = 5), with its
+      own definitions; not the formal-conjectures declaration erdos_1076, and not the variant
+      proved here. No code is shared.
+  - id: "https://github.com/GurdjieffTrader/lean-aportes/tree/05afba884dfcaa0816ced96a9a405ba0b996d0ad/LeanAportes/ThreeTriples"
+    relationship: "independent"
+    note: >-
+      Lean proof (2026-12-23) of erdos_1076.variants.five, a different variant of the same file
+      (Palomar PALOMAR-2026-12-24-000045).
 
 status:
   scope: >-
     Proves exactly the formal-conjectures statement erdos_1076.variants.four at the pinned
     commit. The other statements of the file (erdos_1076, five, up_to) are not part of this
-    repository. We found no earlier Lean proof of this variant (Palomar registry,
-    formal-conjectures pull requests and issues, GitHub code search, checked 2026-12-23); GitHub
-    code search does not index every repository, so this is what was checked, not a proof of
-    priority.
+    repository. The case k = 4 already had a Lean proof with its own definitions
+    (CollinYuanjieRen/awards, 2026-09-16; see related_formalizations); we found no earlier proof
+    stated as the formal-conjectures declaration (Palomar registry, formal-conjectures pull
+    requests and issues, GitHub code search, checked 2026-12-23 and 2026-12-24). GitHub code
+    search does not index every repository, so this is what was checked.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
